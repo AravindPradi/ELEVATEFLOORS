@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Elevate Flooring Solutions</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+ <link href="{% static 'assets/img/elevate.png' %}" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{% url 'home' %}" class="logo d-flex align-items-center">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="{% static 'assets/img/logo.png' %}" alt=""> -->
+        <h1 class="sitename">Elevate Flooring Solutions</h1> <span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+            <li><a href="{% url 'home' %}" class="active">Home</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'projects' %}">Projects</a></li>
+            <li><a href="{% url 'gallery' %}">Gallery</a></li>
+            <li class="dropdown">
+              <a href="#"><span>Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                  {% for i in service %}
+                      <li><a href="{% url 'services' i.id %}">{{ i.name }}</a></li>
+                  {% empty %}
+                      <li><a href="#">No services available</a></li>
+                  {% endfor %}
+              </ul>
+          </li>
+            <li><a href="{% url 'faq' %}">FAQ</a></li>
+            <li><a href="{% url 'all_blogs' %}">Blog</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background" style="background-image: url('{% static 'assets/img/page-title-bg.jpg' %}');">
+
+      <div class="container position-relative">
+        <h1>About Us</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li class="current">about</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Service Details Section -->
+    <section id="service-details" class="service-details section">
+        <div class="container">
+          <div class="row gy-4">
+            
+            <!-- Left Column: Image -->
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+              <img src="{% static 'assets/img/about.jpg' %}" alt="Service Image" class="img-fluid services-img shadow-lg">
+            </div>
+            
+            <!-- Right Column: Details -->
+            <div class="col-lg-8" data-aos="fade-up" data-aos-delay="400">
+              <h3>About Us</h3>
+              <p style="text-align: justify;">
+                <b>Elevate Flooring Solutions</b> is a top indian leading surface flooring service provider to the Construction companies and Production Industries based in Hyderabad, Telangana.
+              </p>
+
+              <p>We have enough and sufficient infrastructure and well trained manpower, so that the work can be completed as per schedule and specifications. Our portfolio includes Power Floats & Trowels, Topping Spreaders, Concrete Power Buggies as well as pans, blades, concrete tools and all other concrete flooring Machineries.</p>
+
+              <p>Elevate Flooring Solutions staying focused on, our customers and their needs – from works to services and support, we are growing as the most reliable applicator in our domain of VDF Flooring (Vacuum Dewatered Flooring or Tremix Flooring), Laser Screeding, Groove Cutting, Epoxy Flooring, Concrete Polishing and Concrete Dust Treatment. We have built our reputation by maintaining a high level of Customer Satisfaction through performing the highest quality work within the stipulated time and providing the most innovative solutions on a wide range of demanding and high profile projects.</p>
+            </div>
+
+            <p>In the present paper, an attempt has been made to understand a safe, healthy and comfortable concrete flooring through a technique called vacuum dewatering concrete flooring (VDF) technology. This process efficiently removes excess water from newly placed, compacted and levelled concrete surfaces. This dewatering will help in better compaction, improve physical behaviour of concrete and also aid in better performance of the road post construction. This method is nowadays widely used in warehouse concrete flooring, concrete road, parking area, production area in industrial buildings etc. This paper also provides a review on concrete flooring of roads using vacuum dewatering concrete technique/tremix method. In Telangana & Andhra Pradesh and it surroundings States, we have constructed many industrial Floorings and carried out Vacuum Dewatering Concrete Floorings, Groove Cutting as well as other civil works. We are among the very few flooring companies in India which are having expertise in doing concrete flooring works for industrial, warehouse, parking, stockyard etc. by using latest technology. We do Large width Floor with Laser Screed, VD Flooring, Epoxy Coating, Floor Densification etc</p>
+            <p>Elevate Flooring Solutions are experts in concrete flooring solutions founded in year 2015. The Managing director of Company is Mr. Mohammed Aijaz (Bachelor of Engineer, Osmania University). We provide services including Vacuum De watering Flooring, IPS Flooring, Concrete road works, Industrial Flooring, Waterproofing, Groove Cutting works etc.</p>
+
+
+            <h3>OUR UNIQUE STRENGTHS</h3>
+            <p>Elevate Flooring Solutions pioneered the Laser Screed® machine market in 1986 and has since led through continued innovation by growing our product offering from a single product in 1986 to a broad portfolio of 13 products and by developing proprietary designs that are protected by a portfolio of 63 patents and patent applications. Elevate Flooring Solutions offers customers equipment with unsurpassed quality and performance and unparalleled global service, technical support, training and education. Elevate Flooring Solutions operates in markets across the globe with minimal direct competition.</p>
+
+            <h3>OUR CUSTOMERS</h3>
+            <p>Elevate Flooring Solutions customers are a specialized group consisting of Construction companies and production industries who specialize in commercial projects all over the globe. Elevate Flooring Solutionsservices have been done in all over india across every time zone. Our target customer is the commercial concrete flooring contractor, of any size, who is ready to move to the next level of profitability with their business. The keys to our success are the quality of our flooring equipment, the high-level of service, education and training we provide, and the investments we make in developing a long-standing customer relationships.</p>
+
+            <h3>OUR APPLICATIONS</h3>
+            <p>Elevate Flooring Solutions vdf flooring is used to place and screed the concrete slab in all building types, including all floors in multi-story buildings. Elevate Flooring Solutions equipment has been specified for use in the construction of warehouses, manufacturing assembly plants, exterior paving and parking structures, retail centers, and other commercial construction projects that require extremely flat concrete-slab floors. Elevate Flooring Solutionssurface flooring has been used in construction projects for a wide-array of the world’s largest organizations including Ramky Group, Shell Petroleum, Telangana Tourism Department, CentralWarehousing Corporation, Massimo Battery, Gmr Constructions, Hp Petrol Pump, Hetero Drugs, Aurobindo Pharma, GHMC Roads, Neuland Labs, Drdl, IndianRailways, Microsoft, Wipro, Aparna Constructions.</p>
+
+            <p>Elevate Flooring Solutions in Hyderabad is one of the leading businesses in the Vacuum Dewatering Flooring Contractors. Also known for Flooring Contractors, Vacuum Dewatering Flooring Contractors, Concrete Cutting Services, Vdf Flooring Dealers, Tremix Flooring Contractors, Concrete Road Cutting Services, Concrete Flooring Contractors, RCC Road Contractors and much more. Find Address, Contact Number, Reviews & Ratings, Photos, Maps of Elevate Flooring Solutions, Hyderabad.</p>
+
+            <h3>LOCATION AND OVERVIEW</h3>
+            <p>Elevate Flooring Solutions in , Hyderabad is a top player in the category Vacuum Dewatering Flooring Contractors in the Hyderabad. This well-known establishment acts as a one-stop destination servicing customers both local and from other parts of Hyderabad. Over the course of its journey, this business has established a firm foothold in it’s industry. The belief that customer satisfaction is as important as their products and services, have helped this establishment garner a vast base of customers, which continues to grow by the day. This business employs individuals that are dedicated towards their respective roles and put in a lot of effort to achieve the common vision and larger goals of the company. In the near future, this business aims to expand its line of products and services and cater to a larger client base. In Hyderabad, this establishment occupies a prominent location in Jeedimetla. It is an effortless task in commuting to this establishment as there are various modes of transport readily available. It is at , Bus Depot, which makes it easy for first-time visitors in locating this establishment. It is known to provide top service in the following categories: Flooring Contractors, Vacuum Dewatering Flooring Contractors, Concrete Cutting Services, Vdf Flooring Dealers, Tremix Flooring Contractors, Concrete Road Cutting Services, Concrete Flooring Contractors, RCC Road Contractors, Waterproofing.</p>
+            
+
+            <h3>PRODUCTS AND SERVICES OFFERED</h3>
+            <p>Elevate Flooring Solutions in has a wide range of products and / or services to cater to the varied requirements of their customers. The staff at this establishment are courteous and prompt at providing any assistance. They readily answer any queries or questions that you may have. Pay for the product or service with ease by using any of the available modes of payment, such as Cash. This establishment is functional from Open 24 Hrs - Open 24 Hrs.</p>
+
+            <h3>GET IN TOUCH</h3>
+            <P>For more information about the materials we use to deliver stunning concrete and composite design floors, call Elevate Flooring's Concrete Flooring Solutions today. Our helpful staff are always on hand to answer any questions you may have, as well as assist you in making the best decision possible for your property’s new flooring. We are passionate about what we do and we want our customers to be satisfied with what they are receiving. So, get in touch and we will do everything we can to get you the best concrete floor, screed finish or composite metal decking you will find on sale.</P>
+
+      
+          </div>
+        </div>
+      </section>
+      
+      
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-4 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Elevate Flooring Solutions</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p><b>Address:</b>Room no:4,Johns homes</p>
+            <p>Keezhillam,ernakulam, kerala 683541</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+91 81296 14204</span></p>
+            <p><strong>Email:</strong> <span>elevatefloorings@gmail.com</span></p>
+            <a href="https://elevatefloorings.pythonanywhere.com/" style="text-decoration: none;"><span>Website:</span> https://elevatefloorings.pythonanywhere.com/</a>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-8 column-gap-md-5 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About us</a></li>
+            <li><a href="{% url 'gallery' %}">Gallery</a></li>
+            <li><a href="{% url 'faq' %}">FAQ</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        
+
+        
+
+        
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Elevate Flooring Solutions</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+      </div>
+    </div>
+
+  </footer>
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+
+</html>

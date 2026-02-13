@@ -1,0 +1,349 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Elevate Flooring Solutions</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+ <link href="{% static 'assets/img/elevate.png' %}" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+
+  <style>
+
+
+    .contact-area {
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      padding-top: 40px; /* Added padding-top for better spacing */
+    }
+
+    /* Fix for mobile responsiveness */
+    @media only screen and (max-width: 768px) {
+      .contact {
+        margin-bottom: 60px;
+      }
+    }
+
+    /* Clean up unnecessary styles, keeping the color theme */
+    .contact input,
+    .contact textarea {
+      background: #fff;
+      border: 1px solid #fff;
+      border-radius: 3px;
+      box-shadow: none;
+      color: #232434;
+      font-size: 16px;
+      padding: 10px;
+      width: 100%;
+      font-family: 'poppins', sans-serif;
+      padding-left: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .contact input:focus,
+    .contact textarea:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .btn-contact-bg {
+      border-radius: 30px;
+      color: #fff;
+      padding: 15px 27px;
+      text-transform: capitalize;
+      transition: all 0.3s ease;
+      background: #f4b840;
+      font-family: 'poppins', sans-serif;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-contact-bg:hover {
+      background: #232434;
+      color: #fff;
+    }
+
+    /* Address section improvements */
+    .single_address {
+      margin-bottom: 20px;
+      padding-left: 40px;
+    }
+
+    @media only screen and (max-width: 768px) {
+      .single_address {
+        padding-left: 0px;
+      }
+    }
+
+    .single_address i {
+      background: #f6f6f6;
+      color: #f4b840;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      line-height: 60px;
+      text-align: center;
+      margin-right: 14px;
+      font-size: 22px;
+      box-shadow: 0 5px 30px 0 rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .single_address:hover i {
+      background: #f4b840;
+      color: #fff;
+    }
+
+    /* Contact Map Iframe Styling */
+    iframe {
+      width: 100%;
+      height: 400px; /* Improved height for a better visual */
+      border: none;
+      border-radius: 10px; /* Rounded corners */
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Soft shadow for the map */
+      margin-bottom: 40px;
+    }
+
+  
+
+   
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+      <a href="{% url 'home' %}" class="logo d-flex align-items-center">
+        <h1 class="sitename">Elevate Flooring Solutions</h1> <span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'home' %}" class="active">Home</a></li>
+          <li><a href="{% url 'about' %}">About Us</a></li>
+          <li><a href="{% url 'projects' %}">Projects</a></li>
+          <li><a href="{% url 'gallery' %}">Gallery</a></li>
+          <li class="dropdown">
+            <a href="#"><span>Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              {% for i in service %}
+                <li><a href="{% url 'services' i.id %}">{{ i.name }}</a></li>
+              {% empty %}
+                <li><a href="#">No services available</a></li>
+              {% endfor %}
+            </ul>
+          </li>
+          <li><a href="{% url 'faq' %}">FAQ</a></li>
+          <li><a href="{% url 'all_blogs' %}">Blog</a></li>
+          <li><a href="{% url 'contact' %}">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background" style="background-image: url('{% static 'assets/img/alt-services.jpg' %}');">
+      <div class="container position-relative">
+        <h1>Get in Touch</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li class="current">Contact Us</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <section class="contact-area pt-120 pb-120">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 col-md-12">
+            <div class="contact-form">
+              <div class="section-title">
+                <h2>We'd Love to Hear From You</h2>
+                <p>Feel free to ask us any question</p>
+              </div>
+              <!-- contact.html -->
+          <!-- contact.html -->
+          {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-success" id="success-message">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+          <form action="{% url 'contact' %}" method="post">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" class="form-control" name="name" required>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="email">Phone Number</label>
+                <input type="text" id="email" class="form-control" name="Phone" required>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" class="form-control" rows="5" name="message" required></textarea>
+              </div>
+            </div>
+            <div class="col-md-12 mt-3">
+              <button type="submit" class="btn-contact-bg">Send Message</button>
+            </div>
+          </div>
+          </form>
+
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-12 my-4 py-4 shadow-sm">
+            <div class="contact-info">
+              <div class="single_address">
+                <i class="fa fa-map-marker"></i>
+                <h4>Our Address</h4>
+                <p>Room no:4, Johns homes, Keezhillam,ernakulam, kerala 683541</p>
+              </div>
+              <div class="single_address">
+                <i class="fa fa-phone"></i>
+                <h4>Phone Number</h4>
+                <p>+91 8096082009</p>
+              </div>
+              <div class="single_address">
+                <i class="fa fa-envelope"></i>
+                <h4>Email</h4>
+                <p>elevatefloorings@gmail.com</p>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      <div >
+
+        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3734.2486321623533!2d76.531066!3d10.047006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTDCsDAyJzQ5LjIiTiA3NsKwMzEnNTEuOCJF!5e1!3m2!1sen!2sin!4v1732680336053!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer dark-background" >
+
+    <div class="container ">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-4 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Elevate Flooring Solutions</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p><b>Address:</b>Room no:4,Johns homes</p>
+            <p>Keezhillam,ernakulam, kerala 683541</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+91 81296 14204</span></p>
+            <p><strong>Email:</strong> <span>elevatefloorings@gmail.com</span></p>
+            <a href="https://elevatefloorings.pythonanywhere.com/" style="text-decoration: none;"><span>Website:</span> https://elevatefloorings.pythonanywhere.com/</a>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-8 column-gap-md-5 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About us</a></li>
+            <li><a href="{% url 'gallery' %}">Gallery</a></li>
+            <li><a href="{% url 'faq' %}">FAQ</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        
+
+        
+
+        
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Elevate Flooring Solutions</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+      </div>
+    </div>
+
+  </footer>
+
+
+
+  <script type="text/javascript">
+    // Wait for the document to be ready
+    document.addEventListener('DOMContentLoaded', function() {
+      // Select the success message div by its ID
+      var successMessage = document.getElementById('success-message');
+      
+      // Check if the success message exists
+      if (successMessage) {
+        // Set a timer to fade out the message after 4 seconds (4000 ms)
+        setTimeout(function() {
+          successMessage.style.transition = 'opacity 1s ease-out';
+          successMessage.style.opacity = 0;
+          
+          // After the fade-out transition, remove the element from the DOM
+          setTimeout(function() {
+            successMessage.remove();
+          }, 1000); // 1 second delay to match the fade-out duration
+        }, 4000);
+      }
+    });
+  </script>
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+
+
+
+
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'assets/js/main.js' %}"></script>
+</body>
+
+</html>

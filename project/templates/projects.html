@@ -1,0 +1,257 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Elevate Flooring Solutions</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+ <link href="{% static 'assets/img/elevate.png' %}" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{% url 'home' %}" class="logo d-flex align-items-center">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="{% static 'assets/img/logo.png' %}" alt=""> -->
+        <h1 class="sitename">Elevate Flooring Solutions</h1> <span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+            <li><a href="{% url 'home' %}" class="active">Home</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'projects' %}">Projects</a></li>
+            <li><a href="{% url 'gallery' %}">Gallery</a></li>
+            <li class="dropdown">
+              <a href="#"><span>Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                  {% for i in service %}
+                      <li><a href="{% url 'services' i.id %}">{{ i.name }}</a></li>
+                  {% empty %}
+                      <li><a href="#">No services available</a></li>
+                  {% endfor %}
+              </ul>
+          </li>
+            <li><a href="{% url 'faq' %}">FAQ</a></li>
+            <li><a href="{% url 'all_blogs' %}">Blog</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background" style="background-image: url('{% static 'assets/img/page-title-bg.jpg' %}');">
+
+      <div class="container position-relative">
+        <h1>Projects</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li class="current">projects</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <section class="container my-3 py-3">
+      <div class="row">
+        <h3 class="text-center mb-4">Recent Works</h3>
+        {% for i in client %}
+        <div class="col-lg-4 col-md-6 col-sm-12">
+          <div class="card mb-3 bg-overlay" style="position: relative; overflow: hidden; border-radius: 5px;">
+            <img 
+              src="{{i.img.url}}" 
+              alt="" 
+              class="card-img-top border rounded-1 client-img" 
+              style="background: linear-gradient(
+                45deg,
+                hsla(168, 85%, 52%, 0.5),
+                hsla(263, 88%, 45%, 0.5) 100%
+              ); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+            <h5 class="text-center mt-3">{{i.name}}</h5>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    
+    <style>
+      .bg-overlay {
+        position: relative;
+        overflow: hidden;
+      }
+    
+      .client-img {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+    
+      .bg-overlay:hover .client-img {
+        transform: scale(1.1); /* Slight zoom effect */
+        box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2); /* Optional shadow effect */
+      }
+
+      .carousel-container {
+    width: 100%; /* Adjusts the carousel's width */
+    overflow: hidden;
+    background: #fff;
+    position: relative;
+    
+}
+
+.carousel {
+
+    gap: 55px; /* Adds space between logos */
+    animation: moveCarousel 30s linear infinite; /* Smooth infinite scrolling */
+}
+
+.carousel img {
+    height: 100px; /* Controls logo height */
+    margin: 10; /* Removed extra margin in favor of gap */
+    transition: transform 0.3s ease-in-out; /* Smooth hover effect */
+}
+
+.carousel img:hover {
+    transform: scale(1.2); /* Enlarges logo slightly on hover */
+}
+
+@keyframes moveCarousel {
+    from {
+        transform: translateX(100%); /* Start logos off-screen on the right */
+    }
+    to {
+        transform: translateX(-100%); /* Move logos completely off-screen on the left */
+    }
+}
+
+    </style>
+
+<section class="container">
+  <h3 class="text-center">Our Clients</h3>
+  <div class="carousel-container">
+    <div class="carousel mx-auto">
+        <img src="https://i.pinimg.com/474x/1a/f6/39/1af6397cfae1deaddb637b6c886eccc4.jpg" alt="Logo 1" class="my-3">
+        
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrnyBl82iP_i5Un7SJxbdmEJi25EBqsWWGaw&s" alt="Logo 3" class="m">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHdrgMiLw0i9Y2axNwj_moRNtsDHJhNoP8dw&s" alt="Logo 4">
+
+        <img src="https://vdfconstructions.com/images/client-logo/3.png" alt="">
+        <img src="https://vdfconstructions.com/images/client-logo/8.png" alt="">
+        <img src="https://vdfconstructions.com/images/client-logo/16.png" alt="">
+        <img src="https://vdfconstructions.com/images/client-logo/7.png" alt="">
+        <img src="https://vdfconstructions.com/images/client-logo/2.png" alt="">
+        <img src="https://vdfconstructions.com/images/client-logo/13.png" alt="">
+        <img src="https://vdfconstructions.com/images/client-logo/14.png" alt="">
+        <img src="https://vdfconstructions.com/images/client-logo/18.png" alt="">
+        
+    </div>
+</div>
+
+
+</section>
+      
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-4 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Elevate Flooring Solutions</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p><b>Address:</b>Room no:4,Johns homes</p>
+            <p>Keezhillam,ernakulam, kerala 683541</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+91 81296 14204</span></p>
+            <p><strong>Email:</strong> <span>elevatefloorings@gmail.com</span></p>
+            <a href="https://elevatefloorings.pythonanywhere.com/" style="text-decoration: none;"><span>Website:</span> https://elevatefloorings.pythonanywhere.com/</a>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-8 column-gap-md-5 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About us</a></li>
+            <li><a href="{% url 'gallery' %}">Gallery</a></li>
+            <li><a href="{% url 'faq' %}">FAQ</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        
+
+        
+
+        
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Elevate Flooring Solutions</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+      </div>
+    </div>
+
+  </footer>
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+
+</html>
